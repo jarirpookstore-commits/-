@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبة جرير </title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#0f172a;--a:#2563eb;--d:#dc2626;--s:#16a34a;--bg:#f8fafc;--c:#fff;--t:#0f172a;--m:#64748b;--b:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+body{background:var(--bg);color:var(--t);line-height:1.6}
+.top{background:var(--d);color:#fff;text-align:center;padding:9px;font-weight:700;font-size:.9rem}
+header{background:var(--p);color:#fff;text-align:center;padding:20px 14px}
+header h1{font-size:1.65rem;font-weight:800}
+header p{color:#cbd5e1;font-size:.9rem}
+.badges{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:10px}
+.badge{background:rgba(255,255,255,.12);padding:4px 12px;border-radius:20px;font-size:.8rem}
+.wrap{max-width:1160px;margin:24px auto;padding:0 14px}
+h2.sec{text-align:center;font-size:1.4rem;font-weight:800;margin-bottom:20px;color:var(--p)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:16px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.tag{position:absolute;top:10px;right:10px;background:var(--d);color:#fff;font-size:.75rem;font-weight:800;padding:3px 9px;border-radius:8px}
+.imgbox{height:190px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;padding:14px}
+.imgbox img{max-height:160px;max-width:100%;object-fit:contain}
+.body{padding:15px;display:flex;flex-direction:column;flex:1}
+.name{font-size:1.1rem;font-weight:800;margin-bottom:4px}
+.color-badge{display:inline-block;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:800;margin-bottom:8px}
+.specs{list-style:none;font-size:.82rem;color:var(--m);margin-bottom:12px;flex:1}
+.specs li{padding:3px 0;border-bottom:1px dashed var(--b)}
+.specs li:last-child{border:none}
+.specs b{color:var(--t)}
+.price{display:flex;align-items:center;gap:10px;background:#f8fafc;padding:8px 12px;border-radius:10px;margin-bottom:12px}
+.now{font-size:1.25rem;font-weight:800;color:var(--s)}
+.was{font-size:.88rem;color:var(--m);text-decoration:line-through}
+.btn{width:100%;border:none;border-radius:10px;padding:11px;font-weight:800;font-size:.95rem;color:#fff;background:var(--a);cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.75);z-index:99;overflow-y:auto;padding:16px 10px}
+.box{background:#fff;max-width:560px;margin:auto;border-radius:16px;padding:20px;position:relative}
+.x{position:absolute;top:12px;left:12px;width:32px;height:32px;border-radius:50%;border:none;background:#f1f5f9;font-size:1.2rem;font-weight:800;cursor:pointer}
+.sum{background:#eff6ff;border:1px solid #bfdbfe;padding:10px 12px;border-radius:10px;margin:12px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.f{margin-bottom:12px}
+.f label{display:block;font-size:.86rem;font-weight:700;margin-bottom:4px}
+.f input,.f select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:.9rem;background:#fff}
+.pay{display:none;background:#fefce8;border:1px solid #fde047;padding:12px;border-radius:10px;margin-bottom:12px;font-size:.86rem}
+.visa-box{display:none;background:#f8fafc;border:1px solid #93c5fd;padding:12px;border-radius:10px;margin-bottom:12px}
+.visa-box h4{font-size:.9rem;font-weight:800;color:var(--p);margin-bottom:8px}
+.visa-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cp{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px dashed #ca8a04;padding:7px 10px;border-radius:8px;margin-top:6px;font-family:monospace;word-break:break-all}
+.cp button{background:var(--p);color:#fff;border:none;border-radius:6px;padding:4px 9px;font-size:.76rem;cursor:pointer}
+.terms{background:#f8fafc;border:1px solid var(--b);border-radius:8px;padding:10px;font-size:.78rem;color:var(--m);max-height:115px;overflow-y:auto;margin-bottom:10px}
+.agree{display:flex;align-items:flex-start;gap:8px;font-size:.84rem;font-weight:700;margin-bottom:12px}
+.agree input{width:18px;height:18px;margin-top:2px}
+.btn-green{width:100%;border:none;border-radius:10px;padding:13px;font-size:1rem;font-weight:800;color:#fff;background:var(--s);cursor:pointer}
+.btn-back{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:10px;font-size:.9rem;font-weight:700;color:var(--p);background:#f1f5f9;cursor:pointer;margin-top:8px}
+.err{display:none;background:#fef2f2;color:var(--d);border:1px solid #fecaca;padding:8px 12px;border-radius:8px;font-size:.84rem;font-weight:700;margin-bottom:10px}
+.ok{display:none;background:#ecfdf5;border:1px solid #6ee7b7;padding:12px;border-radius:10px;margin-top:12px;text-align:center}
+.ok a,.ok button{display:inline-block;margin-top:8px;padding:8px 12px;border-radius:8px;font-weight:800;font-size:.86rem;text-decoration:none;border:none;cursor:pointer}
+footer{background:var(--p);color:#cbd5e1;text-align:center;padding:20px 12px;margin-top:36px;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="top">🎉 عروض العام الجديد 2026 — خصم 50% على جميع الأجهزة + شحن مجاني لجميع الدول العربية 🎉</div>
+<header>
+  <h1>العالمية للأجهزة الذكية</h1>
+  <p>📍 المملكة العربية السعودية - شارع المدينة المنورة</p>
+  <div class="badges">
+    <span class="badge">🚚 شحن مجاني لكل الدول العربية</span>
+    <span class="badge">✅ أجهزة أصلية بضمان الوكيل</span>
+    <span class="badge">💳 محافظ إلكترونية وفيزا كارد</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2 class="sec">قائمة الهواتف المشمولة بخصم 50%</h2>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <button class="x" type="button" onclick="closeM()">×</button>
+    <h3 id="stepTitle">بيانات الطلب والشروط القانونية</h3>
+    <div class="sum">
+      <div>
+        <div id="mN"></div>
+        <div id="mColorShow" style="font-size:.8rem;color:#c2410c;"></div>
+      </div>
+      <span id="mP" style="color:var(--s)"></span>
+    </div>
+
+    <!-- الصفحة 1: بيانات العميل واللون والدولة والموافقة على الشروط -->
+    <div id="step1Form">
+      <div class="f">
+        <label>لون الجهاز *</label>
+        <select id="colorSel" onchange="chgColor()"></select>
+      </div>
+      <div class="f"><label>الاسم الثلاثي *</label><input id="name" required placeholder="الاسم الثلاثي"></div>
+      <div class="f"><label>رقم الهاتف الأساسي *</label><input id="p1" type="tel" required placeholder="رقم الهاتف"></div>
+      <div class="f"><label>رقم هاتف بديل *</label><input id="p2" type="tel" required placeholder="رقم هاتف بديل"></div>
+      <div class="f">
+        <label>دولة الشحن (شحن مجاني) *</label>
+        <select id="country" onchange="chgCountry()" required>
+          <option value="">-- اختر الدولة --</option>
+          <option value="المملكة العربية السعودية">المملكة العربية السعودية</option>
+          <option value="الإمارات العربية المتحدة">الإمارات العربية المتحدة</option>
+          <option value="دولة الكويت">دولة الكويت</option>
+          <option value="سلطنة عمان">سلطنة عمان</option>
+          <option value="دولة قطر">دولة قطر</option>
+          <option value="مملكة البحرين">مملكة البحرين</option>
+          <option value="جمهورية العراق">جمهورية العراق</option>
+          <option value="الجمهورية العربية السورية">الجمهورية العربية السورية</option>
+          <option value="المملكة الأردنية الهاشمية">المملكة الأردنية الهاشمية</option>
+          <option value="دولة فلسطين">دولة فلسطين</option>
+          <option value="جمهورية مصر العربية">جمهورية مصر العربية</option>
+        </select>
+      </div>
+      <div class="f" id="govBox" style="display:none">
+        <label>المحافظة / المنطقة *</label>
+        <select id="gov"></select>
+      </div>
+      <div class="f"><label>العنوان التفصيلي *</label><input id="addr" required placeholder="الحي / الشارع / أقرب معلم"></div>
+
+      <div class="terms">
+        <strong>الشروط والأحكام القانونية للشحن والعربون:</strong><br>
+        1. الشحن مجاني بالكامل لجميع الدول والمحافظات المعتمدة.<br>
+        2. في الدفع عند الاستلام يُحوّل عربون <strong>50 دولار</strong> مسبقاً لضمان جدية الطلب والشحن، ويُخصم من إجمالي السعر عند الاستلام.<br>
+        3. لا يُعتمد الطلب إلا بعد إدخال الرقم المرجعي الصحيح لعملية الدفع والموافقة على هذه الشروط.
+      </div>
+      <div class="agree">
+        <input type="checkbox" id="agree" required>
+        <label for="agree">أوافق على الشروط والأحكام القانونية الخاصة بالشحن والعربون (50$) وصحة البيانات.</label>
+      </div>
+      <div class="err" id="err1"></div>
+      <button class="btn-green" type="button" onclick="goToPaymentPage()">✅ الموافقة والمتابعة</button>
+    </div>
+
+    <!-- الصفحة 2: طريقة الدفع عند الاستلام + بيانات الفيزا كارد + تأكيد -->
+    <div id="step2Form" style="display:none">
+      <div class="f">
+        <label>طريقة الدفع *</label>
+        <select id="paySel" onchange="chgPay()" required>
+          <option value="">-- اختر طريقة الدفع --</option>
+          <option value="الدفع عند الاستلام (عربون 50$)">الدفع عند الاستلام (عربون 50 دولار)</option>
+          <option value="بطاقة فيزا كارد (Visa Card)">بطاقة فيزا كارد (Visa Card)</option>
+          <option value="شام كاش (سوريا)">سوريا - شام كاش (ShamCash)</option>
+          <option value="أورنج موني (الأردن)">الأردن - محفظة أورنج موني (Orange Money)</option>
+          <option value="stc pay (السعودية)">السعودية - stc pay</option>
+          <option value="Ooredoo Money (قطر)">قطر - Ooredoo Money</option>
+          <option value="Payit (الإمارات)">الإمارات - Payit</option>
+        </select>
+      </div>
+
+      <div class="pay" id="payBox"></div>
+
+      <div class="visa-box" id="visaBox">
+        <h4>💳 بيانات بطاقة الفيزا كارد (Visa Card)</h4>
+        <div class="f">
+          <label>رقم بطاقة الفيزا كارد *</label>
+          <input id="visaNum" type="text" inputmode="numeric" placeholder="4000 0000 0000 0000">
+        </div>
+        <div class="f">
+          <label>اسم حامل البطاقة *</label>
+          <input id="visaHolder" type="text" placeholder="الاسم كما يظهر على البطاقة">
+        </div>
+        <div class="visa-row">
+          <div class="f">
+            <label>تاريخ الانتهاء *</label>
+            <input id="visaExp" type="text" placeholder="MM/YY">
+          </div>
+          <div class="f">
+            <label>رمز الأمان CVV *</label>
+            <input id="visaCvv" type="password" inputmode="numeric" maxlength="4" placeholder="123">
+          </div>
+        </div>
+      </div>
+
+      <div class="f">
+        <label>الرقم المرجعي لعملية الدفع / التأكيد (إلزامي) *</label>
+        <input id="ref" required placeholder="أدخل الرقم المرجعي أو رقم التأكيد">
+      </div>
+
+      <div class="err" id="err2"></div>
+      <button class="btn-green" type="button" onclick="confirmAndSendWhatsApp()">✅ تأكيد</button>
+      <button class="btn-back" type="button" onclick="backToStep1()">← رجوع لتعديل البيانات</button>
+
+      <div class="ok" id="ok">
+        <div style="font-weight:800;color:#065f46">تم تجهيز الطلب ونقلك إلى واتساب!</div>
+        <a id="waLink" href
