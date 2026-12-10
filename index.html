@@ -1,186 +1,586 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مكتبة جرير </title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--p:#0f172a;--a:#2563eb;--d:#dc2626;--s:#16a34a;--bg:#f8fafc;--c:#fff;--t:#0f172a;--m:#64748b;--b:#e2e8f0}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
-body{background:var(--bg);color:var(--t);line-height:1.6}
-.top{background:var(--d);color:#fff;text-align:center;padding:9px;font-weight:700;font-size:.9rem}
-header{background:var(--p);color:#fff;text-align:center;padding:20px 14px}
-header h1{font-size:1.65rem;font-weight:800}
-header p{color:#cbd5e1;font-size:.9rem}
-.badges{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:10px}
-.badge{background:rgba(255,255,255,.12);padding:4px 12px;border-radius:20px;font-size:.8rem}
-.wrap{max-width:1160px;margin:24px auto;padding:0 14px}
-h2.sec{text-align:center;font-size:1.4rem;font-weight:800;margin-bottom:20px;color:var(--p)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:16px}
-.card{background:var(--c);border:1px solid var(--b);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative}
-.tag{position:absolute;top:10px;right:10px;background:var(--d);color:#fff;font-size:.75rem;font-weight:800;padding:3px 9px;border-radius:8px}
-.imgbox{height:190px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;padding:14px}
-.imgbox img{max-height:160px;max-width:100%;object-fit:contain}
-.body{padding:15px;display:flex;flex-direction:column;flex:1}
-.name{font-size:1.1rem;font-weight:800;margin-bottom:4px}
-.color-badge{display:inline-block;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:800;margin-bottom:8px}
-.specs{list-style:none;font-size:.82rem;color:var(--m);margin-bottom:12px;flex:1}
-.specs li{padding:3px 0;border-bottom:1px dashed var(--b)}
-.specs li:last-child{border:none}
-.specs b{color:var(--t)}
-.price{display:flex;align-items:center;gap:10px;background:#f8fafc;padding:8px 12px;border-radius:10px;margin-bottom:12px}
-.now{font-size:1.25rem;font-weight:800;color:var(--s)}
-.was{font-size:.88rem;color:var(--m);text-decoration:line-through}
-.btn{width:100%;border:none;border-radius:10px;padding:11px;font-weight:800;font-size:.95rem;color:#fff;background:var(--a);cursor:pointer}
-.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.75);z-index:99;overflow-y:auto;padding:16px 10px}
-.box{background:#fff;max-width:560px;margin:auto;border-radius:16px;padding:20px;position:relative}
-.x{position:absolute;top:12px;left:12px;width:32px;height:32px;border-radius:50%;border:none;background:#f1f5f9;font-size:1.2rem;font-weight:800;cursor:pointer}
-.sum{background:#eff6ff;border:1px solid #bfdbfe;padding:10px 12px;border-radius:10px;margin:12px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
-.f{margin-bottom:12px}
-.f label{display:block;font-size:.86rem;font-weight:700;margin-bottom:4px}
-.f input,.f select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:.9rem;background:#fff}
-.pay{display:none;background:#fefce8;border:1px solid #fde047;padding:12px;border-radius:10px;margin-bottom:12px;font-size:.86rem}
-.visa-box{display:none;background:#f8fafc;border:1px solid #93c5fd;padding:12px;border-radius:10px;margin-bottom:12px}
-.visa-box h4{font-size:.9rem;font-weight:800;color:var(--p);margin-bottom:8px}
-.visa-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cp{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px dashed #ca8a04;padding:7px 10px;border-radius:8px;margin-top:6px;font-family:monospace;word-break:break-all}
-.cp button{background:var(--p);color:#fff;border:none;border-radius:6px;padding:4px 9px;font-size:.76rem;cursor:pointer}
-.terms{background:#f8fafc;border:1px solid var(--b);border-radius:8px;padding:10px;font-size:.78rem;color:var(--m);max-height:115px;overflow-y:auto;margin-bottom:10px}
-.agree{display:flex;align-items:flex-start;gap:8px;font-size:.84rem;font-weight:700;margin-bottom:12px}
-.agree input{width:18px;height:18px;margin-top:2px}
-.btn-green{width:100%;border:none;border-radius:10px;padding:13px;font-size:1rem;font-weight:800;color:#fff;background:var(--s);cursor:pointer}
-.btn-back{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:10px;font-size:.9rem;font-weight:700;color:var(--p);background:#f1f5f9;cursor:pointer;margin-top:8px}
-.err{display:none;background:#fef2f2;color:var(--d);border:1px solid #fecaca;padding:8px 12px;border-radius:8px;font-size:.84rem;font-weight:700;margin-bottom:10px}
-.ok{display:none;background:#ecfdf5;border:1px solid #6ee7b7;padding:12px;border-radius:10px;margin-top:12px;text-align:center}
-.ok a,.ok button{display:inline-block;margin-top:8px;padding:8px 12px;border-radius:8px;font-weight:800;font-size:.86rem;text-decoration:none;border:none;cursor:pointer}
-footer{background:var(--p);color:#cbd5e1;text-align:center;padding:20px 12px;margin-top:36px;font-size:.85rem}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة جرير - متجر الأجهزة الذكية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --jarir-red: #e30613;
+            --jarir-dark: #1f2937;
+            --green-btn: #16a34a;
+            --green-hover: #15803d;
+            --bg-light: #f3f4f6;
+            --card-bg: #ffffff;
+            --border-color: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--jarir-dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--jarir-red);
+            color: #fff;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-area span {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            display: block;
+        }
+
+        .cart-badge {
+            background: #fff;
+            color: var(--jarir-red);
+            padding: 8px 14px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .section-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--jarir-dark);
+            border-right: 5px solid var(--jarir-red);
+            padding-right: 10px;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .phone-visual {
+            width: 150px;
+            height: 210px;
+            margin: 10px auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .color-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f9fafb;
+            border: 1px solid #d1d5db;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .color-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 1px solid rgba(0,0,0,0.2);
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--jarir-red);
+            margin-bottom: 14px;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .qty-btn {
+            width: 34px;
+            height: 34px;
+            border: 1px solid #d1d5db;
+            background: #f3f4f6;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .qty-val {
+            font-size: 1.1rem;
+            font-weight: 700;
+            min-width: 24px;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            background: var(--jarir-dark);
+            color: #fff;
+            border: none;
+            padding: 11px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--jarir-red);
+        }
+
+        /* Cart & Checkout Box */
+        .box-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border: 1px solid var(--border-color);
+            margin-bottom: 25px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-info {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .remove-btn {
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .total-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fef2f2;
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border: 1px solid #fecaca;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        /* Form Elements */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        input, select, textarea {
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: #fff;
+            width: 100%;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--jarir-red);
+        }
+
+        /* Legal Terms */
+        .legal-box {
+            background: #f9fafb;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .legal-box ul {
+            padding-right: 20px;
+            font-size: 0.9rem;
+            color: #4b5563;
+            margin-bottom: 12px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--jarir-dark);
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--green-btn);
+        }
+
+        /* Action Buttons */
+        .btn-green {
+            width: 100%;
+            background-color: var(--green-btn);
+            color: #fff;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+            transition: background 0.2s;
+        }
+
+        .btn-green:hover {
+            background-color: var(--green-hover);
+        }
+
+        .btn-back {
+            background: #e5e7eb;
+            color: #374151;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        /* Page 2 Payment Methods */
+        .payment-option {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .payment-option.active {
+            border-color: var(--green-btn);
+            background: #f0fdf4;
+        }
+
+        .payment-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .visa-fields {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed #cbd5e1;
+            display: none;
+        }
+
+        .visa-fields.show {
+            display: block;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #111827;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
 </head>
 <body>
-<div class="top">🎉 عروض العام الجديد 2026 — خصم 50% على جميع الأجهزة + شحن مجاني لجميع الدول العربية 🎉</div>
+
 <header>
-  <h1>العالمية للأجهزة الذكية</h1>
-  <p>📍 المملكة العربية السعودية - شارع المدينة المنورة</p>
-  <div class="badges">
-    <span class="badge">🚚 شحن مجاني لكل الدول العربية</span>
-    <span class="badge">✅ أجهزة أصلية بضمان الوكيل</span>
-    <span class="badge">💳 محافظ إلكترونية وفيزا كارد</span>
-  </div>
+    <div class="logo-area">
+        <h1>مكتبة جرير</h1>
+        <span>الأجهزة الذكية والهواتف</span>
+    </div>
+    <div class="cart-badge" onclick="scrollToCart()">
+        🛒 السلة (<span id="headerCartCount">0</span>)
+    </div>
 </header>
 
-<main class="wrap">
-  <h2 class="sec">قائمة الهواتف المشمولة بخصم 50%</h2>
-  <div class="grid" id="grid"></div>
-</main>
+<div class="container">
 
-<div class="modal" id="modal">
-  <div class="box">
-    <button class="x" type="button" onclick="closeM()">×</button>
-    <h3 id="stepTitle">بيانات الطلب والشروط القانونية</h3>
-    <div class="sum">
-      <div>
-        <div id="mN"></div>
-        <div id="mColorShow" style="font-size:.8rem;color:#c2410c;"></div>
-      </div>
-      <span id="mP" style="color:var(--s)"></span>
+    <!-- الصفحة الأولى: المنتجات والسلة والعنوان والشروط -->
+    <div id="page1">
+        <h2 class="section-title">اختر الأجهزة الذكية</h2>
+        <div class="products-grid" id="productsContainer"></div>
+
+        <div class="box-card" id="cartSection">
+            <h2 class="section-title">سلة المشتريات</h2>
+            <div id="cartItemsContainer">
+                <p style="color:#6b7280; text-align:center; padding:15px;">السلة فارغة حالياً. أضف الأجهزة التي ترغب بشرائها.</p>
+            </div>
+            <div class="total-bar">
+                <span>المجموع الكلي:</span>
+                <span id="totalPrice">$0</span>
+            </div>
+        </div>
+
+        <div class="box-card">
+            <h2 class="section-title">بيانات الشحن والتوصيل</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>الاسم الكامل *</label>
+                    <input type="text" id="customerName" placeholder="أدخل اسمك الثلاثي">
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف (واتساب) *</label>
+                    <input type="tel" id="customerPhone" placeholder="مثال: 009665XXXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label>الدولة *</label>
+                    <select id="countrySelect" onchange="updateGovernorates()">
+                        <option value="">-- اختر الدولة --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>المحافظة / المنطقة *</label>
+                    <select id="governorateSelect">
+                        <option value="">-- اختر الدولة أولاً --</option>
+                    </select>
+                </div>
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label>العنوان التفصيلي *</label>
+                    <input type="text" id="customerAddress" placeholder="المدينة، الحي، اسم الشارع، أقرب معلم">
+                </div>
+            </div>
+
+            <div class="legal-box">
+                <h4 style="margin-bottom:8px; color:#111827;">الشروط والأحكام القانونية:</h4>
+                <ul>
+                    <li>جميع الأجهزة جديدة ومغلفة بضمان مكتبة جرير الرسمي.</li>
+                    <li>يلتزم العميل بصحة البيانات المدخلة ورقم الهاتف لتأكيد استلام الشحنة.</li>
+                    <li>تخضع عمليات الاستبدال والاسترجاع لسياسة مكتبة جرير خلال 14 يوماً من الاستلام.</li>
+                </ul>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="legalCheckbox">
+                    <span>أوافق على جميع الشروط القانونية وسياسة البيع والشحن</span>
+                </label>
+            </div>
+
+            <button class="btn-green" onclick="goToPage2()">الموافقة والمتابعة</button>
+        </div>
     </div>
 
-    <!-- الصفحة 1: بيانات العميل واللون والدولة والموافقة على الشروط -->
-    <div id="step1Form">
-      <div class="f">
-        <label>لون الجهاز *</label>
-        <select id="colorSel" onchange="chgColor()"></select>
-      </div>
-      <div class="f"><label>الاسم الثلاثي *</label><input id="name" required placeholder="الاسم الثلاثي"></div>
-      <div class="f"><label>رقم الهاتف الأساسي *</label><input id="p1" type="tel" required placeholder="رقم الهاتف"></div>
-      <div class="f"><label>رقم هاتف بديل *</label><input id="p2" type="tel" required placeholder="رقم هاتف بديل"></div>
-      <div class="f">
-        <label>دولة الشحن (شحن مجاني) *</label>
-        <select id="country" onchange="chgCountry()" required>
-          <option value="">-- اختر الدولة --</option>
-          <option value="المملكة العربية السعودية">المملكة العربية السعودية</option>
-          <option value="الإمارات العربية المتحدة">الإمارات العربية المتحدة</option>
-          <option value="دولة الكويت">دولة الكويت</option>
-          <option value="سلطنة عمان">سلطنة عمان</option>
-          <option value="دولة قطر">دولة قطر</option>
-          <option value="مملكة البحرين">مملكة البحرين</option>
-          <option value="جمهورية العراق">جمهورية العراق</option>
-          <option value="الجمهورية العربية السورية">الجمهورية العربية السورية</option>
-          <option value="المملكة الأردنية الهاشمية">المملكة الأردنية الهاشمية</option>
-          <option value="دولة فلسطين">دولة فلسطين</option>
-          <option value="جمهورية مصر العربية">جمهورية مصر العربية</option>
-        </select>
-      </div>
-      <div class="f" id="govBox" style="display:none">
-        <label>المحافظة / المنطقة *</label>
-        <select id="gov"></select>
-      </div>
-      <div class="f"><label>العنوان التفصيلي *</label><input id="addr" required placeholder="الحي / الشارع / أقرب معلم"></div>
+    <!-- الصفحة الثانية: الدفع والتأكيد -->
+    <div id="page2" class="hidden">
+        <button class="btn-back" onclick="goToPage1()">→ الرجوع لتعديل الطلب</button>
 
-      <div class="terms">
-        <strong>الشروط والأحكام القانونية للشحن والعربون:</strong><br>
-        1. الشحن مجاني بالكامل لجميع الدول والمحافظات المعتمدة.<br>
-        2. في الدفع عند الاستلام يُحوّل عربون <strong>50 دولار</strong> مسبقاً لضمان جدية الطلب والشحن، ويُخصم من إجمالي السعر عند الاستلام.<br>
-        3. لا يُعتمد الطلب إلا بعد إدخال الرقم المرجعي الصحيح لعملية الدفع والموافقة على هذه الشروط.
-      </div>
-      <div class="agree">
-        <input type="checkbox" id="agree" required>
-        <label for="agree">أوافق على الشروط والأحكام القانونية الخاصة بالشحن والعربون (50$) وصحة البيانات.</label>
-      </div>
-      <div class="err" id="err1"></div>
-      <button class="btn-green" type="button" onclick="goToPaymentPage()">✅ الموافقة والمتابعة</button>
+        <div class="box-card">
+            <h2 class="section-title">ملخص الطلب</h2>
+            <div id="orderSummaryText" style="font-size:0.95rem; line-height:1.8;"></div>
+            <div class="total-bar">
+                <span>المبلغ المطلوب:</span>
+                <span id="page2Total">$0</span>
+            </div>
+        </div>
+
+        <div class="box-card">
+            <h2 class="section-title">اختر طريقة الدفع</h2>
+
+            <!-- خيار الدفع عند الاستلام -->
+            <div class="payment-option active" id="optCod" onclick="selectPayment('cod')">
+                <div class="payment-header">
+                    <input type="radio" name="payMethod" id="radioCod" checked>
+                    <label for="radioCod" style="cursor:pointer;">💵 الدفع عند الاستلام</label>
+                </div>
+                <p style="font-size:0.9rem; color:#4b5563; margin-top:6px; padding-right:24px;">
+                    الدفع نقداً لمندوب التوصيل عند استلام الجهاز وفحصه.
+                </p>
+            </div>
+
+            <!-- خيار بطاقة الفيزا كارد -->
+            <div class="payment-option" id="optVisa" onclick="selectPayment('visa')">
+                <div class="payment-header">
+                    <input type="radio" name="payMethod" id="radioVisa">
+                    <label for="radioVisa" style="cursor:pointer;">💳 بطاقة الفيزا كارد (Visa Card)</label>
+                </div>
+                <div class="visa-fields" id="visaFieldsBox" onclick="event.stopPropagation()">
+                    <div class="form-grid">
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label>الاسم على البطاقة *</label>
+                            <input type="text" id="cardHolder" placeholder="الاسم كما هو مطبوع على البطاقة">
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label>رقم بطاقة الفيزا (16 رقم) *</label>
+                            <input type="text" id="cardNumber" maxlength="19" placeholder="XXXX XXXX XXXX XXXX" oninput="formatCardNumber(this)">
+                        </div>
+                        <div class="form-group">
+                            <label>تاريخ الانتهاء *</label>
+                            <input type="text" id="cardExpiry" maxlength="5" placeholder="MM/YY" oninput="formatExpiry(this)">
+                        </div>
+                        <div class="form-group">
+                            <label>رمز الأمان (CVV) *</label>
+                            <input type="password" id="cardCvv" maxlength="4" placeholder="123">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-green" onclick="confirmOrder()">تأكيد وإرسال الطلب عبر واتساب</button>
+        </div>
     </div>
 
-    <!-- الصفحة 2: طريقة الدفع عند الاستلام + بيانات الفيزا كارد + تأكيد -->
-    <div id="step2Form" style="display:none">
-      <div class="f">
-        <label>طريقة الدفع *</label>
-        <select id="paySel" onchange="chgPay()" required>
-          <option value="">-- اختر طريقة الدفع --</option>
-          <option value="الدفع عند الاستلام (عربون 50$)">الدفع عند الاستلام (عربون 50 دولار)</option>
-          <option value="بطاقة فيزا كارد (Visa Card)">بطاقة فيزا كارد (Visa Card)</option>
-          <option value="شام كاش (سوريا)">سوريا - شام كاش (ShamCash)</option>
-          <option value="أورنج موني (الأردن)">الأردن - محفظة أورنج موني (Orange Money)</option>
-          <option value="stc pay (السعودية)">السعودية - stc pay</option>
-          <option value="Ooredoo Money (قطر)">قطر - Ooredoo Money</option>
-          <option value="Payit (الإمارات)">الإمارات - Payit</option>
-        </select>
-      </div>
+</div>
 
-      <div class="pay" id="payBox"></div>
+<div class="toast" id="toastMsg"></div>
 
-      <div class="visa-box" id="visaBox">
-        <h4>💳 بيانات بطاقة الفيزا كارد (Visa Card)</h4>
-        <div class="f">
-          <label>رقم بطاقة الفيزا كارد *</label>
-          <input id="visaNum" type="text" inputmode="numeric" placeholder="4000 0000 0000 0000">
-        </div>
-        <div class="f">
-          <label>اسم حامل البطاقة *</label>
-          <input id="visaHolder" type="text" placeholder="الاسم كما يظهر على البطاقة">
-        </div>
-        <div class="visa-row">
-          <div class="f">
-            <label>تاريخ الانتهاء *</label>
-            <input id="visaExp" type="text" placeholder="MM/YY">
-          </div>
-          <div class="f">
-            <label>رمز الأمان CVV *</label>
-            <input id="visaCvv" type="password" inputmode="numeric" maxlength="4" placeholder="123">
-          </div>
-        </div>
-      </div>
+<script>
+    // بيانات الهواتف مع ألوانها وأسعارها
+    const products = [
+        { id: 1, name: "آيفون 12 برو ماكس", price: 250, colorName: "أزرق باسيفيك", bodyColor: "#2d4c5e", frameColor: "#1d3544", cameras: 3 },
+        { id: 2, name: "آيفون 13 برو ماكس", price: 290, colorName: "أزرق سييرا", bodyColor: "#9bb5ce", frameColor: "#7592ad", cameras: 3 },
+        { id: 3, name: "آيفون 14 برو ماكس", price: 350, colorName: "بنفسجي عميق", bodyColor: "#594f63", frameColor: "#3e3646", cameras: 3 },
+        { id: 4, name: "آيفون 15 برو ماكس", price: 420, colorName: "رمادي (تيتانيوم طبيعي)", bodyColor: "#8e8d8a", frameColor: "#686764", cameras: 3 },
+        { id: 5, name: "آيفون 16 برو ماكس", price: 520, colorName: "تيتانيوم صحراوي", bodyColor: "#bfa48f", frameColor: "#967d69", cameras: 3 },
+        { id: 6, name: "آيفون 17", price: 650, colorName: "برتقالي", bodyColor: "#f97316", frameColor: "#c2410c", cameras: 2 },
+        { id: 7, name: "آيفون 18", price: 850, colorName: "برتقالي", bodyColor: "#ea580c", frameColor: "#9a3412", cameras: 2 }
+    ];
 
-      <div class="f">
-        <label>الرقم المرجعي لعملية الدفع / التأكيد (إلزامي) *</label>
-        <input id="ref" required placeholder="أدخل الرقم المرجعي أو رقم التأكيد">
-      </div>
+    // الدول والمحافظات الـ 11
+    const countriesData = {
+        "المملكة العربية السعودية": ["الرياض", "مكة المكرمة", "المدينة المنورة", "القصيم", "المنطقة الشرقية", "عسير", "تبوك", "حائل", "الحدود الشمالية", "جازان", "نجران", "الباحة", "الجوف"],
+        "الإمارات العربية المتحدة": ["أبوظبي", "دبي", "الشارقة", "عجمان", "أم القيوين", "رأس الخيمة", "الفجيرة"],
+        "دولة الكويت": ["العاصمة", "حولي", "الفروانية", "الأحمدي", "الجهراء", "مبارك الكبير"],
+        "سلطنة عمان": ["مسقط", "ظفار", "مسندم", "البريمي", "الداخلية", "شمال الباطنة", "جنوب الباطنة", "جنوب الشرقية", "شمال الشرقية", "الظاهرة", "الوسطى"],
+        "دولة قطر": ["الدوحة", "الريان", "الوكرة", "أم صلال", "الخور", "الشمال", "الظعاين", "الشيحانية"],
+        "مملكة البحرين": ["العاصمة", "المحرق", "الشمالية", "الجنوبية"],
+        "جمهورية العراق": ["بغداد", "البصرة", "نينوى", "أربيل", "النجف", "كربلاء", "السليمانية", "دهوك", "كركوك", "الأنبار", "بابل", "ديالى", "ذي قار", "صلاح الدين", "واسط", "ميسان", "المثنى", "القادسية"],
+        "الجمهورية العربية السورية": ["دمشق", "ريف دمشق", "حلب", "حمص", "حماة", "اللاذقية", "طرطوس", "إدلب", "دير الزور", "الرقة", "الحسكة", "درعا", "السويداء", "القنيطرة"],
+        "المملكة الأردنية الهاشمية": ["عمان", "إربد", "الزرقاء", "المفرق", "عجلون", "جرش", "البلقاء", "مادبا", "الكرك", "الطفيلة", "معان", "العقبة"],
+        "دولة فلسطين": ["القدس", "غزة", "رام الله والبيرة", "الخليل", "نابلس", "جنين", "طولكرم", "قلقيلية", "بيت لحم", "أريحا", "طوباس", "سلفيت", "شمال غزة", "دير البلح", "خان يونس", "رفح"],
+        "جمهورية مصر العربية": ["القاهرة", "الجيزة", "الإسكندرية", "الدقهلية", "الشرقية", "المنوفية", "القليوبية", "البحيرة", "الغربية", "بورسعيد", "الإسماعيلية", "السويس", "كفر الشيخ", "الفيوم", "بني سويف", "المنيا", "أسيوط", "سوهاج", "قنا", "الأقصر", "أسوان", "البحر الأحمر", "الوادي الجديد", "مطروح", "شمال سيناء", "جنوب سيناء", "دمياط"]
+    };
 
-      <div class="err" id="err2"></div>
-      <button class="btn-green" type="button" onclick="confirmAndSendWhatsApp()">✅ تأكيد</button>
-      <button class="btn-back" type="button" onclick="backToStep1()">← رجوع لتعديل البيانات</button>
+    let cardQuantities = {};
+    let cart = [];
+    let selectedPaymentMethod = "cod";
 
-      <div class="ok" id="ok">
-        <div style="font-weight:800;color:#065f46">تم تجهيز الطلب ونقلك إلى واتساب!</div>
-        <a id="waLink" href
+    // رسم صورة الهاتف باللون المحدد بدقة عالية
+    function createPhoneSVG(bodyColor, frameColor, camerasCount) {
+        let cameraLenses = "";
+        if (camerasCount === 3) {
+            cameraLenses = `
+                <circle cx="48" cy="40" r="9" fill="#111827" stroke="#4b5563" stroke-width="2"/>
+                <circle cx="48" cy="40" r="4" fill="#1e3a8a"/>
+                <circle cx="48" cy="64" r="9" fill="#111827" stroke="#4b5563" stroke-width="2"/>
+                <circle cx="48" cy="64" r="4" fill="#1e3a8a
